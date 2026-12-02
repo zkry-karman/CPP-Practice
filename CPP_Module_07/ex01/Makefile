@@ -1,4 +1,4 @@
-NAME = functionTemplates
+NAME = templateIterations
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
