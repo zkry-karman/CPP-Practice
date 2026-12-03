@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Array.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zkarman <zkarman@student.42.fr>            +#+  +:+       +#+        */
+/*   By: karmanz <karmanz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:08:42 by zkarman           #+#    #+#             */
-/*   Updated: 2026/12/02 18:21:26 by zkarman          ###   ########.fr       */
+/*   Updated: 2026/12/03 15:27:51 by karmanz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 template <typename T>
 class Array {
     private:
-        T               *elements;
-        unsigned int    size;
+        T               *_elements;
+        unsigned int    _size;
     public:
         Array();
         explicit Array (unsigned int n);
