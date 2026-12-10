@@ -6,14 +6,17 @@
 /*   By: karmanz <karmanz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:26:46 by karmanz           #+#    #+#             */
-/*   Updated: 2026/12/10 15:29:52 by karmanz          ###   ########.fr       */
+/*   Updated: 2026/12/10 16:05:28 by karmanz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.h"
 #include <cstdlib>
 #include <ctime>
+#include <exception>
 #include <iostream>
+#include <iterator>
+#include <vector>
 
 int     main(void) {
 std::cout << "=== 1. Subject Basic Example ===" << std::endl;
@@ -79,6 +82,23 @@ std::cout << "=== 1. Subject Basic Example ===" << std::endl;
     }
     std::cout << "Big span shortestSpan: " << bigSpan.shortestSpan() << std::endl;
     std::cout << "Big span longestSpan:  " << bigSpan.longestSpan() << std::endl;
+
+    std::cout << "\n=== 7. Range Insertion (addRange) ===" << std::endl;
+    std::vector<int> source;
+    source.push_back(10);
+    source.push_back(20);
+    source.push_back(30);
+
+    Span sp01(5);
+    sp01.addRange(source.begin(), source.end());
+    std::cout << "sp01 shortest/longest after addRange: "
+              << sp01.shortestSpan() << " / " << sp01.longestSpan() << std::endl;
+
+    try {
+        sp01.addRange(source.begin(), source.end());
+    } catch (const std::exception &e) {
+        std::cout << "Caught expected range overflow: " << e.what() << std::endl;
+    }
 
     return (0);
 }

@@ -6,13 +6,14 @@
 /*   By: karmanz <karmanz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 00:28:38 by karmanz           #+#    #+#             */
-/*   Updated: 2026/12/10 15:38:26 by karmanz          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:59:36 by karmanz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.h"
 #include <stdexcept>
 #include <algorithm>
+#include <iterator>
 
 Span::Span() : _maxSize(0), _numbers(){}
 
@@ -56,7 +57,7 @@ unsigned int    Span::shortestSpan() const {
     std::vector<int> sorted(_numbers);
     std::sort(sorted.begin(), sorted.end());
 
-    long    minDiff = static_cast<long>(sorted[1] - static_cast<long>(sorted[0]));
+    long    minDiff = static_cast<long>(sorted[1]) - static_cast<long>(sorted[0]);
     for (size_t i = 1; i + 1 < sorted.size(); ++i) {
         long    diff = static_cast<long>(sorted[i + 1]) - static_cast<long>(sorted[i]);
         if (diff < minDiff)
@@ -64,3 +65,4 @@ unsigned int    Span::shortestSpan() const {
     }
     return (static_cast<unsigned int>(minDiff));
 }
+
